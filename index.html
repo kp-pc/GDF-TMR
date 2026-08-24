@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect TMR Calculator - Gokul Dairy Farm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Settings Panel -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Gokul Dairy</h1>
+                    <span>TMR Optimizer Pro</span>
+                </div>
+            </div>
+
+            <!-- Cow Profile Section -->
+            <section class="config-card">
+                <h2>Cow Profile</h2>
+                
+                <div class="form-group">
+                    <label for="cow-breed">Breed</label>
+                    <select id="cow-breed">
+                        <option value="jersey" selected>Jersey (VikingGenetics)</option>
+                        <option value="hf">Holstein Friesian (HF)</option>
+                        <option value="cross">Crossbred</option>
+                        <option value="desi">Indigenous / Desi</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="milking-stage">Milking Stage</label>
+                    <select id="milking-stage">
+                        <option value="early" selected>Early Lactation (1-100 Days)</option>
+                        <option value="mid">Mid Lactation (101-200 Days)</option>
+                        <option value="late">Late Lactation (201-305 Days)</option>
+                        <option value="dry">Dry / Close-up Cow</option>
+                        <option value="heifer">Heifer (8-21 Months)</option>
+                    </select>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="body-weight">Body Weight (kg)</label>
+                        <input type="number" id="body-weight" value="400" min="150" max="900" step="10">
+                    </div>
+                    <div class="form-group" id="milk-yield-group">
+                        <label for="milk-yield">Milk Yield (L/day)</label>
+                        <input type="number" id="milk-yield" value="20" min="0" max="60" step="0.5">
+                    </div>
+                </div>
+
+                <div class="grid-2" id="milk-specs-group">
+                    <div class="form-group">
+                        <label for="milk-fat">Milk Fat %</label>
+                        <input type="number" id="milk-fat" value="4.5" min="2.5" max="8.0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="milk-snf">Milk SNF %</label>
+                        <input type="number" id="milk-snf" value="8.5" min="7.0" max="10.0" step="0.1">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="activity-level">Activity & Management</label>
+                    <select id="activity-level">
+                        <option value="stall">Stall Fed (No Grazing)</option>
+                        <option value="semi">Semi-Grazing (1-3 hours/day)</option>
+                        <option value="grazing">Pasture / High Grazing</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Ingredients Toggle Section -->
+            <section class="config-card">
+                <h2>Choose Feed Library</h2>
+                <div class="ingredient-toggles">
+                    <div class="toggle-category">
+                        <h3>Roughages</h3>
+                        <label class="toggle-item"><input type="checkbox" id="chk-maize-silage" checked> <span>Maize Silage</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-napier" checked> <span>Napier Grass</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-hydro-fodder" checked> <span>Hydroponic Fodder</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-paddy-straw" checked> <span>Paddy Straw</span></label>
+                    </div>
+                    
+                    <div class="toggle-category">
+                        <h3>Energy Concentrates</h3>
+                        <label class="toggle-item"><input type="checkbox" id="chk-maize-grain" checked> <span>Maize Grain</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-molasses" checked> <span>Molasses</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-rice-dorb" checked> <span>Rice DORB</span></label>
+                    </div>
+
+                    <div class="toggle-category">
+                        <h3>Protein Cakes & DDGS</h3>
+                        <label class="toggle-item"><input type="checkbox" id="chk-mustard-cake" checked> <span>Mustard Cake</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-soy-doc" checked> <span>Soybean DOC</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-rice-ddgs" checked> <span>Rice DDGS</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-cottonseed-cake" checked> <span>Cottonseed Cake</span></label>
+                    </div>
+
+                    <div class="toggle-category">
+                        <h3>Minerals & Supplements</h3>
+                        <label class="toggle-item"><input type="checkbox" id="chk-mineral-mixture" checked> <span>Chelated Minerals</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-salt" checked> <span>Salt</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-dcp" checked> <span>DCP</span></label>
+                    </div>
+
+                    <div class="toggle-category">
+                        <h3>Galactagogue & Health Herbs</h3>
+                        <label class="toggle-item"><input type="checkbox" id="chk-shatavari" checked> <span>Dry Shatavari</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-turmeric" checked> <span>Dry Turmeric</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-ginger" checked> <span>Dry Ginger</span></label>
+                        <label class="toggle-item"><input type="checkbox" id="chk-other-herbs" checked> <span>Other Herbs (Methi)</span></label>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Main Dashboard View -->
+        <main class="main-content">
+            <!-- Alert bar for messages -->
+            <div id="alert-bar" class="alert-bar hidden"></div>
+
+            <!-- Top Dashboard: Target vs. Actual Gauges -->
+            <section class="dashboard-grid">
+                <!-- DMI Gauge -->
+                <div class="stat-card" id="card-dmi">
+                    <div class="stat-header">
+                        <h3>Dry Matter Intake (DMI)</h3>
+                        <span class="tooltip" data-title="Calculated based on body weight and fat-corrected milk yield. Standard cow: 3.5-4.0% of BW.">?</span>
+                    </div>
+                    <div class="stat-value">
+                        <span id="actual-dmi">0.00</span> <small class="unit">kg</small>
+                        <span class="divider">/</span>
+                        <span id="target-dmi" class="target">0.00</span> <small class="unit">kg</small>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="bar-dmi" style="width: 0%"></div>
+                    </div>
+                    <div class="stat-footer" id="msg-dmi">Balanced Rumen fill.</div>
+                </div>
+
+                <!-- Crude Protein Gauge -->
+                <div class="stat-card" id="card-cp">
+                    <div class="stat-header">
+                        <h3>Crude Protein (CP)</h3>
+                        <span class="tooltip" data-title="Crucial for milk synthesis. High-yielding Jersey cows need 16-17.5% CP in dry matter.">?</span>
+                    </div>
+                    <div class="stat-value">
+                        <span id="actual-cp">0.0</span> <small class="unit">%</small>
+                        <span class="divider">/</span>
+                        <span id="target-cp" class="target">0.0</span> <small class="unit">%</small>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="bar-cp" style="width: 0%"></div>
+                    </div>
+                    <div class="stat-footer" id="msg-cp">Awaiting feeds.</div>
+                </div>
+
+                <!-- Energy Gauge -->
+                <div class="stat-card" id="card-me">
+                    <div class="stat-header">
+                        <h3>Metabolizable Energy (ME)</h3>
+                        <span class="tooltip" data-title="Calculated based on maintenance requirements, milk production, fat percentage, and activity.">?</span>
+                    </div>
+                    <div class="stat-value">
+                        <span id="actual-me">0.0</span> <small class="unit">MJ</small>
+                        <span class="divider">/</span>
+                        <span id="target-me" class="target">0.0</span> <small class="unit">MJ</small>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="bar-me" style="width: 0%"></div>
+                    </div>
+                    <div class="stat-footer" id="msg-me">Awaiting feeds.</div>
+                </div>
+            </section>
+
+            <!-- Secondary Dashboard Metrics -->
+            <section class="dashboard-metrics-grid">
+                <!-- Roughage Concentrate Ratio -->
+                <div class="metric-card">
+                    <h3>Roughage : Concentrate</h3>
+                    <div class="ratio-bar-container">
+                        <div class="ratio-roughage" id="ratio-roughage-bar" style="width: 50%">Roughage: 50%</div>
+                        <div class="ratio-concentrate" id="ratio-concentrate-bar" style="width: 50%">Concentrate: 50%</div>
+                    </div>
+                    <div class="metric-footer" id="msg-ratio">Ideal ratio prevents sub-acute rumen acidosis (SARA).</div>
+                </div>
+
+                <!-- Minerals & Health Summary -->
+                <div class="metric-card grid-3-stats">
+                    <div>
+                        <span class="label">Ca : P Ratio</span>
+                        <span class="value" id="val-ca-p">1.0 : 1</span>
+                    </div>
+                    <div>
+                        <span class="label">NDF %</span>
+                        <span class="value" id="val-ndf">0.0%</span>
+                    </div>
+                    <div>
+                        <span class="label">Daily Feed Cost</span>
+                        <span class="value text-success" id="val-cost">₹0.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Auto Balancing Controller -->
+            <section class="control-actions">
+                <div class="btn-group-row">
+                    <button class="btn btn-primary animate-pulse" id="btn-auto-balance">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sparkle">
+                            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707M12 7a5 5 0 100 10 5 5 0 000-10z"/>
+                        </svg>
+                        Auto-Balance Ration
+                    </button>
+                    <button class="btn btn-secondary" id="btn-reset">Reset Ration</button>
+                    <button class="btn btn-secondary" id="btn-print">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-btn">
+                            <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2m-12 0v5h12v-5M6 14h12"/>
+                        </svg>
+                        Print Mix Sheet
+                    </button>
+                </div>
+            </section>
+
+            <!-- Formulations Sliders / List -->
+            <section class="ration-formulation">
+                <div class="section-title-row">
+                    <h2>Ration Formulation Table</h2>
+                    <span class="badge">Adjust weights to see live changes</span>
+                </div>
+                
+                <div class="formulation-table-wrapper">
+                    <table class="formulation-table">
+                        <thead>
+                            <tr>
+                                <th>Ingredient</th>
+                                <th style="width: 25%;">As-Fed Quantity (kg)</th>
+                                <th>Dry Matter (kg)</th>
+                                <th>Cost (INR)</th>
+                                <th>Nutrient Specs</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tmr-ingredients-body">
+                            <!-- Injected by JavaScript dynamically based on checked items -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Herb Panel & Action Details -->
+            <section class="herbal-section">
+                <h2>Herbs & Wellness Supplements</h2>
+                <p class="section-desc">Traditional Ayurvedic herbs supported by modern veterinary research to enhance rumen health, milk letdown, and cow immunity.</p>
+                
+                <div class="herbal-grid" id="herbal-grid-container">
+                    <!-- Injected by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Feed Specification Modal -->
+    <div id="feed-modal" class="modal-backdrop hidden">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modal-feed-title">Edit Feed Analysis</h3>
+                <button class="close-btn" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="edit-feed-dm">Dry Matter (DM %)</label>
+                        <input type="number" id="edit-feed-dm" step="0.1" min="5" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-feed-cp">Crude Protein (CP % of DM)</label>
+                        <input type="number" id="edit-feed-cp" step="0.1" min="0" max="100">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="edit-feed-me">Metabolizable Energy (ME MJ/kg DM)</label>
+                        <input type="number" id="edit-feed-me" step="0.1" min="0" max="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-feed-ndf">NDF (% of DM)</label>
+                        <input type="number" id="edit-feed-ndf" step="0.1" min="0" max="100">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="edit-feed-ca">Calcium (Ca % of DM)</label>
+                        <input type="number" id="edit-feed-ca" step="0.01" min="0" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-feed-p">Phosphorus (P % of DM)</label>
+                        <input type="number" id="edit-feed-p" step="0.01" min="0" max="10">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-feed-cost">Cost per kg (INR, ₹)</label>
+                    <input type="number" id="edit-feed-cost" step="0.1" min="0" max="1000">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+                <button class="btn btn-primary" id="modal-save-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Report Template (Hidden in normal view, shown in print) -->
+    <div id="print-template" class="print-only">
+        <div class="print-header">
+            <h2>GOKUL DAIRY FARM</h2>
+            <p>Total Mixed Ration (TMR) Sheet & Feed Formulation</p>
+        </div>
+        
+        <div class="print-meta-grid">
+            <div><strong>Breed:</strong> <span id="print-breed">-</span></div>
+            <div><strong>Milking Stage:</strong> <span id="print-stage">-</span></div>
+            <div><strong>Body Weight:</strong> <span id="print-weight">-</span> kg</div>
+            <div><strong>Milk Yield:</strong> <span id="print-yield">-</span> L/day</div>
+            <div><strong>Milk Fat / SNF:</strong> <span id="print-fat">-</span>% / <span id="print-snf">-</span>%</div>
+            <div><strong>Date:</strong> <span id="print-date">-</span></div>
+        </div>
+
+        <h3>Nutrient Target Report</h3>
+        <table class="print-report-table">
+            <thead>
+                <tr>
+                    <th>Nutrient</th>
+                    <th>Target</th>
+                    <th>Actual</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Dry Matter Intake (DMI)</td>
+                    <td><span id="print-target-dmi">-</span> kg</td>
+                    <td><span id="print-actual-dmi">-</span> kg</td>
+                    <td id="print-status-dmi">-</td>
+                </tr>
+                <tr>
+                    <td>Crude Protein (CP) %</td>
+                    <td><span id="print-target-cp">-</span>%</td>
+                    <td><span id="print-actual-cp">-</span>%</td>
+                    <td id="print-status-cp">-</td>
+                </tr>
+                <tr>
+                    <td>Energy (ME)</td>
+                    <td><span id="print-target-me">-</span> MJ</td>
+                    <td><span id="print-actual-me">-</span> MJ</td>
+                    <td id="print-status-me">-</td>
+                </tr>
+                <tr>
+                    <td>Roughage %</td>
+                    <td>50.0 - 70.0%</td>
+                    <td><span id="print-actual-roughage">-</span>%</td>
+                    <td id="print-status-roughage">-</td>
+                </tr>
+                <tr>
+                    <td>Ca : P Ratio</td>
+                    <td>1.5 : 1 - 2.0 : 1</td>
+                    <td><span id="print-actual-ca-p">-</span> : 1</td>
+                    <td id="print-status-ca-p">-</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>TMR Feed Mixing Matrix (Per Cow / Batch of 10 Cows)</h3>
+        <table class="print-mixing-table">
+            <thead>
+                <tr>
+                    <th>Feed Ingredient</th>
+                    <th>As-Fed Quantity (1 Cow)</th>
+                    <th>Batch size (10 Cows)</th>
+                    <th>Dry Matter Yield</th>
+                    <th>Cost (₹)</th>
+                </tr>
+            </thead>
+            <tbody id="print-mixing-rows">
+                <!-- Populated by JS -->
+            </tbody>
+            <tfoot>
+                <tr style="font-weight: bold; background: #e2e8f0;">
+                    <td>Total Weight / Cost</td>
+                    <td id="print-total-asfed">-</td>
+                    <td id="print-total-batch">-</td>
+                    <td id="print-total-dm">-</td>
+                    <td id="print-total-cost">-</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="mixing-guidelines">
+            <h4>TMR Physical Mixing Protocol</h4>
+            <ol>
+                <li><strong>Dry Roughages:</strong> Weigh and chop the Paddy Straw. Spread as the bottom layer of the mixing area.</li>
+                <li><strong>Green Forages:</strong> Add Napier Grass and Maize Silage. Mix with the straw for uniform particle distribution.</li>
+                <li><strong>Concentrate Mix:</strong> Pre-mix Maize Grain, Rice DDGS, Soybean DOC, Mustard Cake, and Rice DORB. Sprinkle uniformly over the forage layer.</li>
+                <li><strong>Liquid Binder:</strong> Dilute Molasses with mineral mixture, salt, and DCP. Spray evenly over the mix.</li>
+                <li><strong>Herbal Activators:</strong> Add dry Shatavari, Turmeric, Ginger, and other herbs. Mix thoroughly for 10-15 minutes until feed is perfectly integrated with no visible clumps.</li>
+            </ol>
+        </div>
+
+        <div class="print-footer">
+            <p>Calculated using VikingGenetics Jersey Guideline & Gokul Dairy Rumen Health Index.</p>
+            <p>Sign: __________________________ (Farm Supervisor)</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
