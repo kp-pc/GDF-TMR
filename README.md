@@ -1,11 +1,11 @@
 # Gokul Dairy TMR Optimizer Pro
 
-An interactive, responsive, and scientifically grounded **Total Mixed Ration (TMR) Calculator** for dairy cattle. Built specifically for Indian dairy systems with integrated Ayurvedic herbal additives, and backed by VikingGenetics Jersey nutritional standards, NRC (National Research Council), and ICAR (Indian Council of Agricultural Research) guidelines.
+An interactive, responsive, and scientifically grounded **Total Mixed Ration (TMR) Calculator** for dairy cattle. Built specifically for Indian dairy systems with integrated Ayurvedic herbal additives, and backed by international Jersey nutritional standards, NRC (National Research Council), and ICAR (Indian Council of Agricultural Research) guidelines.
 
 ## Features
 
 1. **Custom Cow Profile Configurator**
-   - Breed presets: **Jersey (VikingGenetics)**, **Holstein Friesian (HF)**, **Crossbred**, and **Indigenous (Desi)**.
+   - Breed presets: **Jersey**, **Holstein Friesian (HF)**, **Crossbred**, and **Indigenous (Desi)**.
    - Milking stages: **Early Lactation**, **Mid Lactation**, **Late Lactation**, **Dry/Transition Cow**, and **Heifer (8-21 months)**.
    - Computes live energy, protein, dry matter, and mineral targets dynamically based on body weight, milk yield, milk fat/SNF, and activity level.
 
